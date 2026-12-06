@@ -1,11 +1,11 @@
-/* Bíblia Traduzida - apps 1.0: leitor (livros, capítulos, versículos, Anterior/Próximo, A−/A+,
+/* Bíblia Traduzida - apps 1.1: leitor (Início pelo ícone e pelo título do topo, livros, capítulos, versículos, Anterior/Próximo, A−/A+,
    Copiar e Enviar, cores, modo claro/escuro, Sobre). Sem internet. O texto vem de dados/biblia.js.
    Guarda no aparelho (localStorage): último capítulo lido, tamanho da letra, cor e modo.
 
    Só para testes e capturas (não guarda nada quando usados):
      ?cap=43-3      abre João 3 (livro 1 a 66 - capítulo)
      ?marcar=16,17  marca esses versículos     ?sobre=1  abre o Sobre
-     ?livros=1 / ?caps=1  abre o painel de livros / capítulos     ?tema=escuro&cor=azul (tema.js)
+     ?livros=1 / ?caps=1  abre o painel de livros / capítulos     ?inicio=1  abre o Início (lista dos livros)     ?tema=escuro&cor=azul (tema.js)
    Ponte dos apps (opcional): window.BibliaApp.copiar(texto) e .compartilhar(titulo, texto) no Android.
    O Android chama window.BibliaVoltar() no botão Voltar. */
 (function () {
@@ -13,10 +13,11 @@
   var LIVROS = window.BIBLIA.livros;
   var N_AT = 39;
   var SITE = "https://www.biblialivre.app.br/biblia-traduzida/";
+  var GITHUB = "https://github.com/RomuloCSR/biblia-traduzida-windows-app";  /* o repositório deste app */
   var CORES = ["padrao", "azul", "vinho", "verde"];
   var NOMES_COR = { padrao: "Padrão", azul: "Azul", vinho: "Vinho", verde: "Verde" };
   var busca = location.search;
-  var TESTE = /[?&](cap|tema|cor|sobre|marcar|livros|caps|copiar)=/.test(busca);
+  var TESTE = /[?&](cap|tema|cor|sobre|marcar|livros|caps|copiar|inicio)=/.test(busca);
   var raiz = document.documentElement;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -141,7 +142,7 @@
     var url = SITE + l.s + "/" + l.s + E.c + ".html";
     var texto = ref + "\n\n" + linhas.join("\n\n") + "\n\n" + url +
       "\n\n—\nBíblia Traduzida\nTraduzida do inglês (WEB, domínio público) com ajuda de IA\n" +
-      "Projeto aberto: https://github.com/RomuloCSR/biblia-traduzida\n" +
+      "Projeto aberto: " + GITHUB + "\n" +
       "Doação espontânea para a obra via PIX: 21980934118";
     return { ref: ref, texto: texto, versos: nums.length };
   }
@@ -194,25 +195,41 @@
     if (!semFoco && quemAbriu && quemAbriu.focus) quemAbriu.focus();
     return true;
   }
+  function botaoLivro(g, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = LIVROS[i].n;
+    if (i === E.b) { b.className = "atual"; b.setAttribute("aria-current", "true"); }
+    b.onclick = function () {
+      if (LIVROS[i].c.length === 1) { fecharPaineis(true); abrir(i, 1); $("btnLivro").focus(); }
+      else painelCaps(i);
+    };
+    g.appendChild(b);
+  }
+  /* Início (ícone ou título do topo): a lista dos livros, Antigo e Novo Testamento, como no site. */
+  function painelInicio() {
+    $("tituloLivros").textContent = "Início: escolha o livro";
+    $("abasLivros").hidden = true;
+    var g = $("gradeLivros");
+    g.textContent = "";
+    [["Antigo Testamento", 0, N_AT], ["Novo Testamento", N_AT, LIVROS.length]].forEach(function (t) {
+      var h = document.createElement("h3");
+      h.className = "secao";
+      h.textContent = t[0];
+      g.appendChild(h);
+      for (var i = t[1]; i < t[2]; i++) botaoLivro(g, i);
+    });
+    abrirPainel("painelLivros");
+  }
   function painelLivros(at) {
+    $("tituloLivros").textContent = "Escolha o livro";
+    $("abasLivros").hidden = false;
     $("abaAT").setAttribute("aria-pressed", at ? "true" : "false");
     $("abaNT").setAttribute("aria-pressed", at ? "false" : "true");
     var g = $("gradeLivros");
     g.textContent = "";
     var ini = at ? 0 : N_AT, fim = at ? N_AT : LIVROS.length;
-    for (var i = ini; i < fim; i++) {
-      (function (i) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.textContent = LIVROS[i].n;
-        if (i === E.b) { b.className = "atual"; b.setAttribute("aria-current", "true"); }
-        b.onclick = function () {
-          if (LIVROS[i].c.length === 1) { fecharPaineis(true); abrir(i, 1); $("btnLivro").focus(); }
-          else painelCaps(i);
-        };
-        g.appendChild(b);
-      })(i);
-    }
+    for (var i = ini; i < fim; i++) botaoLivro(g, i);
     if ($("painelLivros").hidden) abrirPainel("painelLivros");
   }
   function painelCaps(b) {
@@ -244,6 +261,8 @@
   $("btnCor").onclick = trocarCor;
   $("btnModo").onclick = trocarModo;
   $("btnSobre").onclick = function () { abrirPainel("painelSobre"); };
+  $("btnInicio").onclick = painelInicio;
+  $("btnInicioTitulo").onclick = painelInicio;
   $("btnTestamento").onclick = function () { painelLivros(E.b >= N_AT ? false : true); };
   $("btnLivro").onclick = function () { painelLivros(E.b < N_AT); };
   $("btnCapitulo").onclick = function () { painelCaps(E.b); };
@@ -310,6 +329,7 @@
   if (param("sobre") === "1") abrirPainel("painelSobre");
   else if (param("livros") === "1") painelLivros(E.b < N_AT);
   else if (param("caps") === "1") painelCaps(E.b);
+  else if (param("inicio") === "1") painelInicio();
   if (param("copiar") === "1") {
     /* Só para o teste por script: o texto do Copiar vai para um bloco escondido (lido com --dump-dom). */
     var pre = document.createElement("pre");

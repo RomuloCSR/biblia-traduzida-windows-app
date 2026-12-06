@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Só para teste (testes.ps1), versão 1.1: abre Mateus 1, toca no ícone da Bíblia e no título do topo
+     e confere que abre o Início (lista dos 66 livros, Antigo e Novo Testamento). Confere também
+     Gênesis 1:3 (vírgula depois da aspa) e o link do GitHub no Sobre. Não vai para os apps. -->
+<html><head><meta charset="utf-8"></head><body>
+<iframe id="f" src="../ui/index.html?cap=40-1" style="width:412px;height:700px"></iframe>
+<pre id="r">rodando</pre>
+<script>
+var f = document.getElementById("f"), r = document.getElementById("r");
+f.onload = function () {
+  var d = f.contentDocument, w = f.contentWindow, res = [];
+  if (!d) { r.textContent = "FALHOU: sem acesso ao leitor"; return; }
+  function inicioAberto() {
+    var p = d.getElementById("painelLivros");
+    return !p.hidden && d.querySelectorAll("#gradeLivros button").length === 66 &&
+      d.querySelectorAll("#gradeLivros h3").length === 2 && d.getElementById("abasLivros").hidden;
+  }
+  var bt = d.getElementById("btnInicio");
+  res.push("ROTULO_" + (bt && bt.getAttribute("aria-label") === "Início" ? "OK" : "FALHOU"));
+  bt.click();
+  res.push("ICONE_" + (inicioAberto() ? "OK" : "FALHOU"));
+  d.querySelector("#painelLivros [data-fechar]").click();
+  d.getElementById("btnInicioTitulo").click();
+  res.push("TITULO_" + (inicioAberto() ? "OK" : "FALHOU"));
+  /* Um livro da lista abre os capítulos; Mateus 5 abre a leitura */
+  var mt = d.querySelectorAll("#gradeLivros button")[39];
+  mt.click();
+  d.querySelectorAll("#gradeCaps button")[4].click();
+  res.push("ABRIU_" + (d.getElementById("referencia").textContent === "Mateus 5" ? "OK" : "FALHOU"));
+  var gn = w.BIBLIA.livros[0].c[0][2];
+  res.push("GN13_" + (gn.indexOf("\u201cHaja luz\u201d, e houve luz") >= 0 && gn.indexOf(",\u201d") < 0 ? "OK" : "FALHOU"));
+  var gh = d.querySelector("#painelSobre a.botao").getAttribute("href");
+  res.push("GITHUB=" + encodeURIComponent(gh));
+  r.textContent = res.join(" ");
+};
+</script></body></html>

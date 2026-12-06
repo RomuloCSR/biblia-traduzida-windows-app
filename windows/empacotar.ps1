@@ -1,4 +1,4 @@
-﻿# empacotar.ps1 - gera release-1.0\BibliaTraduzida-Windows.zip (fora do git) (pasta BibliaTraduzida com
+﻿# empacotar.ps1 - gera release-1.1\BibliaTraduzida-Windows.zip (fora do git) (pasta BibliaTraduzida com
 # BibliaTraduzida.exe, WebView2Loader.dll, ui\ e LEIA-ME.txt). A pasta ui\ é copiada da raiz do repositório
 # a cada vez (não duplique à mão). Rode antes o compilar.ps1.
 # Uso: powershell -ExecutionPolicy Bypass -File windows\empacotar.ps1 [nome-do-zip]
@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 $raiz  = (Resolve-Path "..").Path  # raiz deste repositório
 $pasta = "build\pacote\BibliaTraduzida"
-$saida = Join-Path $raiz "release-1.0"
+$saida = Join-Path $raiz "release-1.1"
 $zip   = Join-Path $saida $Nome
 
 Remove-Item -Recurse -Force "build\pacote" -ErrorAction SilentlyContinue
@@ -17,7 +17,7 @@ Copy-Item "build\BibliaTraduzida.exe", "kit\WebView2Loader.dll" $pasta
 Copy-Item "..\ui" $pasta -Recurse
 
 $leia = @"
-Bíblia Traduzida - Versão 12.2026 - Aplicativo para Windows 1.0
+Bíblia Traduzida - Versão 12.2026 - Aplicativo para Windows 1.1
 
 Para abrir: dê dois cliques em BibliaTraduzida.exe.
 Não precisa instalar e funciona sem internet.
@@ -26,7 +26,7 @@ Para levar no pendrive: copie esta pasta inteira.
 Se aparecer 'O Windows protegeu o computador':
 clique em 'Mais informações' e depois em 'Executar assim mesmo'.
 
-Projeto aberto: https://github.com/RomuloCSR/biblia-traduzida
+Projeto aberto: https://github.com/RomuloCSR/biblia-traduzida-windows-app
 Site: https://www.biblialivre.app.br/biblia-traduzida/
 Doação espontânea para a obra via PIX: 21980934118
 "@

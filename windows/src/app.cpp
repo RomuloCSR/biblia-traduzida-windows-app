@@ -1,5 +1,5 @@
 /* =============================================================================
-- PROJETO: Bíblia Traduzida — Aplicativo para Windows 1.0
+- PROJETO: Bíblia Traduzida — Aplicativo para Windows 1.1
 - OBJETIVO: Janela do Windows (WebView2) que abre a tela única do leitor (ui\index.html).
 -           Estrutura copiada do Quiz Bíblico para Windows (que veio do App Windows ARC-1911), sem kernel.
 - AUTOR: Romulo CSR (GitHub: RomuloCSR)

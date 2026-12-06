@@ -11,9 +11,9 @@
 </head>
 <body>
 <header class="topo">
-  <img class="logo" src="imagens/icone.png" width="44" height="44" alt="">
+  <button type="button" class="inicio logo-botao" id="btnInicio" title="Início: lista dos livros" aria-label="Início"><img class="logo" src="imagens/icone.png" width="44" height="44" alt=""></button>
   <div class="info">
-    <h1 class="marca">Bíblia Traduzida | v.12/26</h1>
+    <h1 class="marca"><button type="button" class="inicio marca-botao" id="btnInicioTitulo" title="Início: lista dos livros" aria-label="Início: Bíblia Traduzida">Bíblia Traduzida | v.12/26</button></h1>
     <p class="edicao">Tradução en-USA → pt-BR com IAs.</p>
     <p class="onde" id="onde">Carregando...</p>
   </div>
@@ -48,7 +48,7 @@
 <div class="fundo" id="painelLivros" hidden>
   <div class="painel" role="dialog" aria-modal="true" aria-labelledby="tituloLivros">
     <div class="cab"><h2 id="tituloLivros">Escolha o livro</h2><button type="button" class="icone" data-fechar aria-label="Fechar">✕</button></div>
-    <div class="abas" role="group" aria-label="Testamento">
+    <div class="abas" id="abasLivros" role="group" aria-label="Testamento">
       <button type="button" id="abaAT" aria-pressed="true">Antigo Testamento</button>
       <button type="button" id="abaNT" aria-pressed="false">Novo Testamento</button>
     </div>
@@ -75,12 +75,12 @@
       <p>A fonte é o texto em inglês WEB, de domínio público (ebible.org). A tradução foi feita com ajuda de inteligência artificial e com revisão.</p>
       <p>Não é a WEB, nem cópia de outra Bíblia.</p>
       <h3>Projeto aberto e contribuições</h3>
-      <p>github.com/RomuloCSR/biblia-traduzida</p>
-      <p>Achou um erro? Avise somente pelo GitHub, na aba Issues.</p>
+      <p><a href="https://github.com/RomuloCSR/biblia-traduzida-windows-app" target="_blank" rel="noopener noreferrer">github.com/RomuloCSR/biblia-traduzida-windows-app</a></p>
+      <p>Achou um erro? Avise somente pelo GitHub, na aba <a href="https://github.com/RomuloCSR/biblia-traduzida-windows-app/issues" target="_blank" rel="noopener noreferrer">Issues</a>.</p>
       <p>Doação espontânea para a obra via PIX: 21980934118</p>
-      <p class="versao-app">Aplicativo: versão 1.0<br>Site: <a href="https://www.biblialivre.app.br/biblia-traduzida/" target="_blank" rel="noopener noreferrer">https://www.biblialivre.app.br/biblia-traduzida/</a></p>
+      <p class="versao-app">Aplicativo: versão 1.1<br>Site: <a href="https://www.biblialivre.app.br/biblia-traduzida/" target="_blank" rel="noopener noreferrer">https://www.biblialivre.app.br/biblia-traduzida/</a></p>
       <div class="acoes">
-        <a class="botao" href="https://github.com/RomuloCSR/biblia-traduzida" target="_blank" rel="noopener noreferrer">Abrir GitHub</a>
+        <a class="botao" href="https://github.com/RomuloCSR/biblia-traduzida-windows-app" target="_blank" rel="noopener noreferrer">Abrir GitHub</a>
         <button type="button" class="contorno" data-fechar>Fechar</button>
       </div>
     </div>
