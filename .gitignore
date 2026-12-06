@@ -1,5 +1,6 @@
 # Arquivo pronto, capturas e builds: ficam fora do git
 release-1.0/
+release-1.1/
 windows/build/
 *.zip
 __pycache__/

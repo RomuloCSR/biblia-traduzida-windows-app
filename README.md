@@ -39,6 +39,7 @@ https://github.com/RomuloCSR/biblia-traduzida-windows-app/releases/latest/downlo
 ## O que o programa faz
 
 * Os 66 livros da Bíblia Traduzida, do inglês (WEB, domínio público) para o português do Brasil, com ajuda de IA.
+* Clique no ícone da Bíblia (ou no título) no topo para voltar ao início, a lista dos livros.
 * Antigo e Novo Testamento, livros, capítulos e versículos. Botões **Anterior** e **Próximo**, ou as setas do teclado.
 * Letra maior ou menor (**A−** e **A+**, ou `Ctrl` `+` e `Ctrl` `−`).
 * **Copiar** e **Enviar** o capítulo ou só os versículos marcados (clique no versículo para marcar). O texto é copiado para colar no WhatsApp.
@@ -89,7 +90,7 @@ powershell -ExecutionPolicy Bypass -File windows\empacotar.ps1
 powershell -ExecutionPolicy Bypass -File ferramentas\testes.ps1
 ```
 
-O conferidor tem que dizer `RESULTADO: OK, iguais`. O zip sai em `release-1.0\BibliaTraduzida-Windows.zip` (fora do git).
-O programa guarda o último capítulo em `%LOCALAPPDATA%\BibliaTraduzida`. Versão 1.0.
+O conferidor tem que dizer `RESULTADO: OK, iguais`. O zip sai em `release-1.1\BibliaTraduzida-Windows.zip` (fora do git).
+O programa guarda o último capítulo em `%LOCALAPPDATA%\BibliaTraduzida`. Versão 1.1.
 
 Licença: [CC0 1.0](LICENSE) (domínio público).
